@@ -125,26 +125,16 @@
   .marquee:hover .marquee-track {
     animation-play-state: paused;
   }
-  .gallery-marquee:hover .gallery-track {
-    animation-play-state: paused;
-  }
 }
 
-/* Gallery strip: self-moving, not a scroll container, so vertical scroll is never trapped. */
-@keyframes gallery-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
+/* Gallery strip: driven from JS (drift + drag + momentum); show a grab hand to mouse users without the custom cursor. */
+@media (hover: hover) and (pointer: fine) {
+  html:not(.has-custom-cursor) .gallery-strip {
+    cursor: grab;
   }
-  to {
-    transform: translate3d(-50%, 0, 0);
+  html:not(.has-custom-cursor) .gallery-strip[data-dragging] {
+    cursor: grabbing;
   }
-}
-.gallery-track {
-  animation: gallery-scroll 75s linear infinite;
-}
-.gallery-marquee:focus-within .gallery-track,
-.gallery-track.is-paused {
-  animation-play-state: paused;
 }
 
 /* Scroll cue */
@@ -398,8 +388,7 @@ html.has-custom-cursor :is(select, iframe) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track,
-  .gallery-track {
+  .marquee-track {
     animation: none;
   }
   .scroll-cue {

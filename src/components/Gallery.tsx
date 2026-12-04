@@ -44,10 +44,227 @@ function Card({ item, index, onOpen }: { item: GalleryItem; index: number; onOpe
   );
 }
 
+/** Autoplay speed in px per second: one full loop of six cards takes a little over a minute. */
+const AUTO_SPEED = 38;
+
+/**
+ * The self-moving photo strip, now hands-on: it drifts on its own, and you can grab it (mouse),
+ * swipe it (touch), flick it (momentum that settles back into the drift), scroll it sideways on a
+ * trackpad, or step it with the arrows. Vertical page scrolling over it is never captured
+ * (touch-action: pan-y; vertical wheel passes straight through).
+ */
+function Strip({ paused, onOpen, stepRef }: { paused: boolean; onOpen: (i: number) => void; stepRef: React.MutableRefObject<((dir: 1 | -1) => void) | null> }) {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(paused);
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const first = track.firstElementChild as HTMLElement | null;
+    let loop = first?.offsetWidth ?? 0;
+    let pos = 0;
+    let vel = 0; // momentum, px per frame (60fps-normalised)
+    let speed = AUTO_SPEED; // current autoplay speed, eased toward its target
+    let hovering = false;
+    let inView = false;
+    let frame = 0;
+    let last = 0;
+    let tween: { from: number; to: number; start: number } | null = null;
+
+    // Drag state
+    let pointerId: number | null = null;
+    let startX = 0;
+    let startY = 0;
+    let lastX = 0;
+    let lastT = 0;
+    let dragging = false;
+    let moved = 0;
+
+    const wrap = (v: number) => (loop ? (((v % loop) - loop) % loop) : v);
+    const paint = () => {
+      track.style.transform = `translate3d(${wrap(pos)}px, 0, 0)`;
+    };
+
+    const tick = (t: number) => {
+      const dt = last ? Math.min(64, t - last) : 16.7;
+      last = t;
+      if (tween) {
+        const k = Math.min(1, (t - tween.start) / 650);
+        // ease-in-out (0.77, 0, 0.175, 1) approximated with a strong cubic in-out
+        const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        pos = tween.from + (tween.to - tween.from) * e;
+        if (k === 1) tween = null;
+      } else if (!dragging) {
+        if (Math.abs(vel) > 0.05) {
+          pos += vel * (dt / 16.7);
+          vel *= Math.pow(0.94, dt / 16.7);
+        } else {
+          vel = 0;
+        }
+        const target = pausedRef.current || hovering ? 0 : AUTO_SPEED;
+        speed += (target - speed) * Math.min(1, dt / 220);
+        pos -= (speed * dt) / 1000;
+      }
+      paint();
+      frame = inView ? requestAnimationFrame(tick) : 0;
+    };
+    const start = () => {
+      if (!frame && inView) {
+        last = 0;
+        frame = requestAnimationFrame(tick);
+      }
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      start();
+    });
+    io.observe(viewport);
+
+    const ro = new ResizeObserver(() => {
+      loop = first?.offsetWidth ?? loop;
+    });
+    if (first) ro.observe(first);
+
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      pointerId = e.pointerId;
+      startX = lastX = e.clientX;
+      startY = e.clientY;
+      lastT = performance.now();
+      moved = 0;
+      vel = 0;
+      tween = null;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (pointerId !== e.pointerId) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!dragging) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) {
+          if (Math.abs(dy) > 10) pointerId = null; // a vertical swipe: leave it to the page
+          return;
+        }
+        dragging = true;
+        viewport.setPointerCapture(e.pointerId);
+        viewport.dataset.dragging = "true";
+      }
+      const now = performance.now();
+      const step = e.clientX - lastX;
+      pos += step;
+      moved += Math.abs(step);
+      const elapsed = Math.max(1, now - lastT);
+      vel = vel * 0.6 + ((step / elapsed) * 16.7) * 0.4;
+      lastX = e.clientX;
+      lastT = now;
+      paint();
+    };
+    const onUp = (e: PointerEvent) => {
+      if (pointerId !== e.pointerId) return;
+      pointerId = null;
+      if (dragging) {
+        dragging = false;
+        delete viewport.dataset.dragging;
+        if (performance.now() - lastT > 90) vel = 0; // held still before letting go: no fling
+        vel = Math.max(-60, Math.min(60, vel));
+        speed = 0; // momentum first, then the drift eases back in
+      }
+    };
+    // A drag should never also open the photo under the pointer.
+    const onClickCapture = (e: MouseEvent) => {
+      if (moved > 6) {
+        e.preventDefault();
+        e.stopPropagation();
+        moved = 0;
+      }
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      tween = null;
+      vel = 0;
+      speed = 0;
+      pos -= e.deltaX;
+      paint();
+    };
+    const onEnter = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") hovering = true;
+    };
+    const onLeave = () => {
+      hovering = false;
+    };
+
+    stepRef.current = (dir) => {
+      const card = first?.firstElementChild as HTMLElement | null;
+      const gap = first ? parseFloat(getComputedStyle(first).columnGap || "0") : 0;
+      const width = (card?.offsetWidth ?? 300) + gap;
+      vel = 0;
+      speed = 0;
+      tween = { from: pos, to: pos - dir * width, start: performance.now() };
+      start();
+    };
+
+    viewport.addEventListener("pointerdown", onDown);
+    viewport.addEventListener("pointermove", onMove);
+    viewport.addEventListener("pointerup", onUp);
+    viewport.addEventListener("pointercancel", onUp);
+    viewport.addEventListener("click", onClickCapture, true);
+    viewport.addEventListener("wheel", onWheel, { passive: false });
+    viewport.addEventListener("pointerenter", onEnter);
+    viewport.addEventListener("pointerleave", onLeave);
+    return () => {
+      cancelAnimationFrame(frame);
+      io.disconnect();
+      ro.disconnect();
+      stepRef.current = null;
+      viewport.removeEventListener("pointerdown", onDown);
+      viewport.removeEventListener("pointermove", onMove);
+      viewport.removeEventListener("pointerup", onUp);
+      viewport.removeEventListener("pointercancel", onUp);
+      viewport.removeEventListener("click", onClickCapture, true);
+      viewport.removeEventListener("wheel", onWheel);
+      viewport.removeEventListener("pointerenter", onEnter);
+      viewport.removeEventListener("pointerleave", onLeave);
+    };
+  }, [stepRef]);
+
+  return (
+    <div
+      ref={viewportRef}
+      data-cursor="hover"
+      className="gallery-strip mt-14 touch-pan-y select-none overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] motion-reduce:[mask-image:none] md:mt-20"
+    >
+      <div ref={trackRef} className="flex w-max will-change-transform motion-reduce:w-full motion-reduce:flex-wrap">
+        {[0, 1].map((copy) => (
+          <ul
+            key={copy}
+            aria-label={copy === 0 ? "Photo gallery" : undefined}
+            aria-hidden={copy === 1 ? true : undefined}
+            inert={copy === 1}
+            className={`flex shrink-0 gap-5 pr-5 md:gap-8 md:pr-8 motion-reduce:flex-wrap motion-reduce:px-6 md:motion-reduce:px-14 ${copy === 1 ? "motion-reduce:hidden" : ""}`}
+          >
+            {GALLERY.map((g, i) => (
+              <Card key={`${copy}-${i}`} item={g} index={i} onOpen={onOpen} />
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Gallery() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
+  const stripStep = useRef<((dir: 1 | -1) => void) | null>(null);
 
   const close = useCallback(() => dialogRef.current?.close(), []);
   const step = useCallback((dir: 1 | -1) => {
@@ -100,41 +317,36 @@ export default function Gallery() {
             className="mt-6 font-display text-[clamp(2.6rem,6vw,5.4rem)] font-light leading-[0.98] tracking-tight"
           />
         </div>
-        <FadeUp delay={0.15}>
+        <FadeUp delay={0.15} className="flex items-center gap-2 motion-reduce:hidden">
+          <button
+            type="button"
+            onClick={() => stripStep.current?.(-1)}
+            aria-label="Previous photos"
+            className="flex size-12 items-center justify-center border border-ink/25 text-ink transition-[background-color,color,transform] duration-200 hover:bg-ink hover:text-paper active:scale-[0.95]"
+          >
+            <ArrowLeft className="size-4" strokeWidth={1.75} />
+          </button>
+          <button
+            type="button"
+            onClick={() => stripStep.current?.(1)}
+            aria-label="Next photos"
+            className="flex size-12 items-center justify-center border border-ink/25 text-ink transition-[background-color,color,transform] duration-200 hover:bg-ink hover:text-paper active:scale-[0.95]"
+          >
+            <ArrowRight className="size-4" strokeWidth={1.75} />
+          </button>
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
-            className="inline-flex min-h-12 items-center gap-3 border border-ink/25 px-6 text-[11px] font-semibold uppercase tracking-[0.24em] text-ink transition-[background-color,color,transform] duration-200 hover:bg-ink hover:text-paper active:scale-[0.97] motion-reduce:hidden"
+            className="inline-flex min-h-12 items-center gap-3 border border-ink/25 px-5 text-[11px] font-semibold uppercase tracking-[0.24em] text-ink transition-[background-color,color,transform] duration-200 hover:bg-ink hover:text-paper active:scale-[0.97]"
           >
             {paused ? <Play className="size-4" strokeWidth={1.75} aria-hidden="true" /> : <Pause className="size-4" strokeWidth={1.75} aria-hidden="true" />}
-            {paused ? "Play gallery" : "Pause gallery"}
+            <span className="hidden sm:inline">{paused ? "Play" : "Pause"}</span>
           </button>
         </FadeUp>
       </div>
 
-      {/*
-        The strip moves on its own (CSS, off the main thread) and is NOT a scroll container,
-        so vertical trackpad scrolling over it is never captured. It pauses on hover and focus.
-        With reduced motion it becomes a static wrapped grid.
-      */}
-      <div className="gallery-marquee mt-14 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] motion-reduce:[mask-image:none] md:mt-20">
-        <div className={`gallery-track flex w-max motion-reduce:w-full motion-reduce:flex-wrap ${paused ? "is-paused" : ""}`}>
-          {[0, 1].map((copy) => (
-            <ul
-              key={copy}
-              aria-label={copy === 0 ? "Photo gallery" : undefined}
-              aria-hidden={copy === 1 ? true : undefined}
-              inert={copy === 1}
-              className={`flex shrink-0 gap-5 pr-5 md:gap-8 md:pr-8 motion-reduce:flex-wrap motion-reduce:px-6 md:motion-reduce:px-14 ${copy === 1 ? "motion-reduce:hidden" : ""}`}
-            >
-              {GALLERY.map((g, i) => (
-                <Card key={g.frame} item={g} index={i} onOpen={setOpen} />
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
+      <Strip paused={paused} onOpen={setOpen} stepRef={stripStep} />
 
       <dialog ref={dialogRef} className="lightbox" aria-label={item ? item.title : "Photo viewer"} onClick={(e) => e.target === e.currentTarget && close()}>
         {item && (
