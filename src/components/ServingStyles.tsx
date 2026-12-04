@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { CUISINES, SERVICE_REGIONS, SERVICE_STYLES, frameSrc } from "@/lib/content";
+import { CUISINES, SERVICE_REGIONS, SERVICE_STYLES } from "@/lib/content";
 import { Eyebrow, FadeUp, WordReveal } from "@/components/ui/Reveal";
 
 import CurtainBg from "@/components/ui/Curtain";
@@ -48,7 +48,7 @@ export default function ServingStyles() {
                 className="absolute inset-0"
               >
                 <Image
-                  src={frameSrc(style.frame)}
+                  src={style.src}
                   alt=""
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"

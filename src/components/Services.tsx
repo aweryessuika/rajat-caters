@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
-import { SERVICES, frameSrc } from "@/lib/content";
+import { SERVICES } from "@/lib/content";
 import { Eyebrow, FadeUp, WordReveal } from "@/components/ui/Reveal";
 import Cta from "@/components/ui/Cta";
 
@@ -78,7 +78,7 @@ export default function Services() {
                           </ul>
                           {/* Image shown inline on small screens */}
                           <div className="relative mt-2 aspect-[4/3] overflow-hidden bg-navy md:hidden">
-                            <Image src={frameSrc(service.frame)} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: service.position }} />
+                            <Image src={service.src} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: service.position }} />
                           </div>
                         </div>
                       </motion.div>
@@ -102,7 +102,7 @@ export default function Services() {
                     transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
                     className="absolute inset-0"
                   >
-                    <Image src={frameSrc(current.frame)} alt="" fill sizes="40vw" className="object-cover" style={{ objectPosition: current.position }} />
+                    <Image src={current.src} alt="" fill sizes="40vw" className="object-cover" style={{ objectPosition: current.position }} />
                   </motion.div>
                 </AnimatePresence>
                 <div aria-hidden="true" className="absolute inset-0 ring-1 ring-inset ring-gold/30" />

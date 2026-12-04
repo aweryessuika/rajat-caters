@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { STORY, frameSrc } from "@/lib/content";
+import { STORY } from "@/lib/content";
 import { Eyebrow, FadeUp, WordReveal } from "@/components/ui/Reveal";
 import ScrubText from "@/components/ui/ScrubText";
 
@@ -74,16 +74,16 @@ export default function Story() {
             <motion.div style={{ clipPath: reveal }} className="relative aspect-[4/5] w-full overflow-hidden bg-navy md:aspect-[5/4]">
               <motion.div style={{ y, scale: 1.18 }} className="absolute inset-0">
                 <Image
-                  src={frameSrc(100)}
-                  alt="A chef in whites plating a dish in the Rajat Caterers kitchen"
+                  src="/photos/chef-live-curry.webp"
+                  alt="A Rajat Caterers chef stirring a wide pan of curry at a live counter"
                   fill
                   sizes="(max-width: 768px) 100vw, 55vw"
-                  className="object-cover object-[38%_50%]"
+                  className="object-cover object-[50%_35%]"
                 />
               </motion.div>
               <div aria-hidden="true" className="absolute inset-0 ring-1 ring-inset ring-gold/30" />
             </motion.div>
-            <p className="eyebrow mt-4 text-ink/60">[ In the kitchen ]</p>
+            <p className="eyebrow mt-4 text-ink/60">[ At the live counter ]</p>
           </div>
 
           <FadeUp>

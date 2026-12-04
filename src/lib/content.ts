@@ -92,7 +92,8 @@ export type ServiceStyle = {
   id: string;
   title: string;
   desc: string;
-  frame: number;
+  /** Photo from the Rajat Caterers shoot (public/photos). */
+  src: string;
   position: string;
 };
 
@@ -101,22 +102,22 @@ export const SERVICE_STYLES: readonly ServiceStyle[] = [
     id: "royal-buffet",
     title: "Royal Buffets",
     desc: "Brass, gold and a long, generous spread, set and labelled before the first guest arrives.",
-    frame: 0,
-    position: "60% 50%",
+    src: "/photos/buffet-evening-gold.webp",
+    position: "50% 62%",
   },
   {
     id: "live-stations",
     title: "Live Food Stations",
     desc: "Tandoor, grill and tawa cooked in front of your guests, hot off the flame.",
-    frame: 60,
-    position: "55% 50%",
+    src: "/photos/live-counter-row.webp",
+    position: "30% 50%",
   },
   {
     id: "plated",
     title: "Plated Fine Dining",
     desc: "Composed plates served course by course, for galas, conferences and intimate dinners.",
-    frame: 100,
-    position: "42% 50%",
+    src: "/photos/curry-brass-handi.webp",
+    position: "50% 50%",
   },
 ];
 
@@ -171,7 +172,8 @@ export type Service = {
   title: string;
   desc: string;
   tags: readonly string[];
-  frame: number;
+  /** Photo from the Rajat Caterers shoot (public/photos). */
+  src: string;
   position: string;
 };
 
@@ -181,7 +183,7 @@ export const SERVICES: readonly Service[] = [
     title: "Weddings & Celebrations",
     desc: "From the 200-guest wedding that started it all in 1986 to today’s Big Fat Indian weddings, we cook the dishes your families grew up on and build the menu around your guests.",
     tags: ["Big Fat Indian weddings", "Live counters", "Customised menus"],
-    frame: 0,
+    src: "/photos/red-gold-buffet.webp",
     position: "50% 50%",
   },
   {
@@ -189,23 +191,23 @@ export const SERVICES: readonly Service[] = [
     title: "Corporate & Institutional",
     desc: "Fortune 500 galas, company events and daily meal service for teams. Ircon International has trusted us for five years running.",
     tags: ["Fortune 500 galas", "Daily meal plans", "Repeat clients"],
-    frame: 100,
-    position: "35% 50%",
+    src: "/photos/tea-service.webp",
+    position: "55% 40%",
   },
   {
     id: "government",
     title: "Government Functions",
     desc: "Large-format service for various government functions, run on time and to the head-count, with the same kitchen discipline as a family wedding.",
     tags: ["Large-format service", "On-time delivery"],
-    frame: 52,
-    position: "55% 50%",
+    src: "/photos/carved-counter-line.webp",
+    position: "50% 55%",
   },
   {
     id: "destination",
     title: "Destination Weddings & Conferences",
     desc: "Delhi NCR is home, but the kitchen travels. We cater destination weddings and conferences around the world, and have already served the Airtel and Hitachi groups in Singapore, Malaysia, Egypt and Thailand.",
     tags: ["Worldwide", "Destination weddings", "Conferences"],
-    frame: 12,
+    src: "/photos/venue-evening-buffet.webp",
     position: "50% 50%",
   },
 ];
@@ -635,19 +637,25 @@ export const WEEKLY_MENU: Record<Meal, Record<WeekDay, readonly WeeklyItem[]>> =
 };
 
 export type GalleryItem = {
-  frame: number;
+  src: string;
   title: string;
   caption: string;
   position: string;
 };
 
+/** Real photos from the Rajat Caterers shoots (cocktail party, haldi and wedding). */
 export const GALLERY: readonly GalleryItem[] = [
-  { frame: 0, title: "The Golden Buffet", caption: "Brass and gold service, set for the evening.", position: "60% 50%" },
-  { frame: 10, title: "Set for Service", caption: "Every chafing dish placed and labelled before the first guest arrives.", position: "62% 50%" },
-  { frame: 40, title: "From the Kitchen Window", caption: "The chef at work, just before the plates go out.", position: "30% 50%" },
-  { frame: 60, title: "Tikka on the Skewer", caption: "Marinated chicken, ready for the grill.", position: "55% 50%" },
-  { frame: 80, title: "Mise en Place", caption: "Every plate is prepared and composed by hand.", position: "40% 50%" },
-  { frame: 100, title: "Plated with Care", caption: "Finishing touches in the kitchen.", position: "42% 50%" },
+  { src: "/photos/haldi-gold-buffet.webp", title: "The Haldi Spread", caption: "Gold handis on a sunlit lawn, set for the haldi.", position: "50% 50%" },
+  { src: "/photos/gulab-jamun.webp", title: "Gulab Jamun", caption: "Warm, syrup-soaked and served from brass.", position: "50% 55%" },
+  { src: "/photos/live-counter-row.webp", title: "The Live Counter", caption: "Chefs at their stations, cooking to order.", position: "25% 50%" },
+  { src: "/photos/curry-brass-handi.webp", title: "From the Handi", caption: "A rich gravy, garnished and kept hot in brass.", position: "50% 50%" },
+  { src: "/photos/carved-vegetable-platter.webp", title: "Carved by Hand", caption: "Vegetables cut and arranged into a centrepiece.", position: "45% 50%" },
+  { src: "/photos/gold-handis-lattice.webp", title: "Brass and Lattice", caption: "Gold handis framed by jaali screens.", position: "50% 50%" },
+  { src: "/photos/tawa-live.webp", title: "Hot off the Tawa", caption: "Crisping on the live tawa, served the moment it’s ready.", position: "50% 55%" },
+  { src: "/photos/dessert-almonds.webp", title: "Finished with Almonds", caption: "A dessert pan, slivered almonds on top.", position: "50% 50%" },
+  { src: "/photos/chaat-counter.webp", title: "The Chaat Corner", caption: "Crisp shells, chutneys and toppings, ready to assemble.", position: "50% 50%" },
+  { src: "/photos/dahi-brass.webp", title: "Cool and Spiced", caption: "Chilled, topped with masala and served in brass.", position: "50% 50%" },
+  { src: "/photos/buffet-evening-gold.webp", title: "The Golden Hour", caption: "The buffet lit up as the evening guests arrive.", position: "45% 55%" },
 ];
 
 export const PROMISES = [

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Expand, Pause, Play, X } from "lucide-react";
-import { GALLERY, frameSrc, type GalleryItem } from "@/lib/content";
+import { GALLERY, type GalleryItem } from "@/lib/content";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
 import { Eyebrow, FadeUp, WordReveal } from "@/components/ui/Reveal";
 
@@ -18,7 +18,7 @@ function Card({ item, index, onOpen }: { item: GalleryItem; index: number; onOpe
       >
         <span className="relative block aspect-[4/5] overflow-hidden bg-navy">
           <Image
-            src={frameSrc(item.frame)}
+            src={item.src}
             alt={item.caption}
             fill
             sizes="(max-width: 768px) 78vw, 30vw"
@@ -355,7 +355,7 @@ export default function Gallery() {
               <X className="size-7" strokeWidth={1.25} />
             </button>
             <div className="relative aspect-video w-full max-w-6xl overflow-hidden bg-navy">
-              <Image key={item.frame} src={frameSrc(item.frame)} alt={item.caption} fill sizes="100vw" className="object-contain" priority />
+              <Image key={item.src} src={item.src} alt={item.caption} fill sizes="100vw" className="object-contain" priority />
             </div>
             <div className="mt-6 flex w-full max-w-6xl items-end justify-between gap-6">
               <div>
