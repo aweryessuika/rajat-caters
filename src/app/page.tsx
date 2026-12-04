@@ -10,6 +10,7 @@ import WeeklyMenu from "@/components/WeeklyMenu";
 import Gallery from "@/components/Gallery";
 import OurPromise from "@/components/OurPromise";
 import Testimonials from "@/components/Testimonials";
+import QuickWhatsApp from "@/components/QuickWhatsApp";
 import Enquire from "@/components/Enquire";
 import Footer from "@/components/Footer";
 
@@ -29,6 +30,7 @@ export default function Home() {
         <Gallery />
         <OurPromise />
         <Testimonials />
+        <QuickWhatsApp />
         <Enquire />
       </main>
       <Footer />
