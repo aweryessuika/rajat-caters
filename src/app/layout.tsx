@@ -4,6 +4,7 @@ import "./globals.css";
 import Background from "@/components/Background";
 import Nav from "@/components/Nav";
 import Dock from "@/components/Dock";
+import Cursor from "@/components/Cursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import Providers from "@/components/Providers";
 import { BRAND } from "@/lib/content";
@@ -105,6 +106,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Background />
           <Nav />
           <Dock />
+          <Cursor />
           {children}
         </Providers>
       </body>
