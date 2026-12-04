@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Plus, Search, X } from "lucide-react";
 import { MENU, SIGNATURES, type Dish, type MenuCategory, type MenuGroup } from "@/lib/content";
@@ -247,7 +248,32 @@ export default function Menu() {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.38, ease: [0.23, 1, 0.32, 1] }}
               >
-                <p className="mb-10 max-w-xl font-display text-2xl font-light italic text-ink/75">{active.blurb}</p>
+                {/* Each course opens on a photo from the Rajat Caterers shoots. */}
+                <figure className="relative mb-12 aspect-[4/3] w-full overflow-hidden bg-navy sm:aspect-[16/9] md:mb-16 md:aspect-[21/8]">
+                  <motion.div
+                    initial={{ scale: 1.06 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 1.1, ease: [0.23, 1, 0.32, 1] }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={active.photo.src}
+                      alt={active.photo.alt}
+                      fill
+                      sizes="(max-width: 1400px) 100vw, 1400px"
+                      className="object-cover"
+                      style={{ objectPosition: active.photo.position }}
+                    />
+                  </motion.div>
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent" />
+                  <div aria-hidden="true" className="absolute inset-0 ring-1 ring-inset ring-gold/30" />
+                  <figcaption className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-6 md:flex-row md:items-end md:justify-between md:p-10">
+                    <span className="max-w-xl font-display text-2xl font-light italic leading-snug text-paper md:text-3xl">{active.blurb}</span>
+                    <span className="eyebrow shrink-0 text-gold-soft/90">
+                      [ {active.groups.reduce((n, g) => n + g.dishes.length, 0)} dishes ]
+                    </span>
+                  </figcaption>
+                </figure>
                 <Groups category={active} />
               </motion.div>
             </AnimatePresence>

@@ -218,6 +218,8 @@ export type MenuCategory = {
   id: string;
   label: string;
   blurb: string;
+  /** Banner photo from the Rajat Caterers shoots, with a plain description of what it shows. */
+  photo: { src: string; alt: string; position: string };
   groups: readonly MenuGroup[];
 };
 
@@ -246,6 +248,7 @@ export const MENU: readonly MenuCategory[] = [
     id: "starters",
     label: "Starters",
     blurb: "Passed hot through the evening: from the tandoor, the grill and the kadhai.",
+    photo: { src: "/photos/fried-snacks-chutney.webp", alt: "Crisp fried snacks served with green chutney", position: "50% 62%" },
     groups: [
       group("Vegetarian Snacks", "Any six", true, [
         "Paneer Tikka",
@@ -308,6 +311,7 @@ export const MENU: readonly MenuCategory[] = [
     id: "soups-salads",
     label: "Soups, Salads & Chaat",
     blurb: "The opening act: a warm shorba, a crisp salad bar and a full chaat corner.",
+    photo: { src: "/photos/salad-garnish.webp", alt: "A fresh salad bowl with carved vegetable garnish", position: "50% 45%" },
     groups: [
       group("Soups", "Any one", true, [
         "Cream of Tomato",
@@ -357,6 +361,7 @@ export const MENU: readonly MenuCategory[] = [
     id: "mains",
     label: "Main Course",
     blurb: "Slow-cooked gravies, from the Punjabi classics to the coast.",
+    photo: { src: "/photos/curry-brass-handi.webp", alt: "A rich, garnished gravy in a brass handi", position: "50% 50%" },
     groups: [
       group("Paneer", "Any one", true, [
         "Paneer Lababdar",
@@ -431,6 +436,7 @@ export const MENU: readonly MenuCategory[] = [
     id: "rice-breads",
     label: "Rice, Breads & Raita",
     blurb: "Dum biryanis, fragrant pulao and breads straight from the tandoor.",
+    photo: { src: "/photos/rice-gold-chafer.webp", alt: "Pulao in a brass handi on a gold stand", position: "50% 58%" },
     groups: [
       group("Rice & Biryani", "Any one", true, [
         "Veg. Pulao",
@@ -473,6 +479,7 @@ export const MENU: readonly MenuCategory[] = [
     id: "regional",
     label: "Regional Kitchens",
     blurb: "Whole regional spreads, cooked the way each region cooks them.",
+    photo: { src: "/photos/dahi-brass.webp", alt: "A chilled, masala-topped dish served in brass", position: "50% 50%" },
     groups: [
       group("Rajasthani", "Any four", true, [
         "Churma Mewa Baati",
@@ -519,6 +526,7 @@ export const MENU: readonly MenuCategory[] = [
     id: "live",
     label: "Live Counters",
     blurb: "Cooked in front of your guests, hot off the flame.",
+    photo: { src: "/photos/tawa-bread-chefs.webp", alt: "Chefs cooking fresh on the tawa at a live counter", position: "50% 32%" },
     groups: [
       group("Live Tawa", "Any one", undefined, [
         ["Paneer Tak-a-Tak", { veg: true }],
@@ -546,6 +554,7 @@ export const MENU: readonly MenuCategory[] = [
     id: "desserts",
     label: "Desserts & Drinks",
     blurb: "The sweet finish, and something cool to sip all evening.",
+    photo: { src: "/photos/rabri-rose-petals.webp", alt: "Creamy dessert with rose petals in a gold handi", position: "50% 52%" },
     groups: [
       group("Desserts", "Any three", true, [
         "Gulab Jamun",
@@ -656,6 +665,10 @@ export const GALLERY: readonly GalleryItem[] = [
   { src: "/photos/chaat-counter.webp", title: "The Chaat Corner", caption: "Crisp shells, chutneys and toppings, ready to assemble.", position: "50% 50%" },
   { src: "/photos/dahi-brass.webp", title: "Cool and Spiced", caption: "Chilled, topped with masala and served in brass.", position: "50% 50%" },
   { src: "/photos/buffet-evening-gold.webp", title: "The Golden Hour", caption: "The buffet lit up as the evening guests arrive.", position: "45% 55%" },
+  { src: "/photos/rabri-rose-petals.webp", title: "Rose and Cream", caption: "A creamy dessert scattered with rose petals.", position: "50% 55%" },
+  { src: "/photos/floral-aisle.webp", title: "The Red Carpet", caption: "A flower-lined aisle leading guests to dinner.", position: "50% 50%" },
+  { src: "/photos/drinks-dispensers.webp", title: "Something Cool", caption: "Fresh coolers poured at the beverage counter.", position: "50% 40%" },
+  { src: "/photos/snacks-gold-tray.webp", title: "Passed Around", caption: "Hot snacks and chutneys carried to the guests.", position: "50% 55%" },
 ];
 
 export const PROMISES = [
