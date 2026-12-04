@@ -55,10 +55,17 @@ export default function Story() {
 
           <FadeUp>
             <ul className="flex flex-wrap gap-3" aria-label="Signature dishes">
-              {STORY.signatureDishes.map((dish) => (
-                <li key={dish} className="border border-ink/15 px-5 py-2.5 font-display text-xl italic text-ink/85">
+              {STORY.signatureDishes.map((dish, i) => (
+                <motion.li
+                  key={dish}
+                  initial={{ opacity: 0, y: 14, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+                  transition={{ delay: i * 0.07, duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
+                  className="border border-gold bg-gold px-5 py-2.5 font-display text-lg italic text-navy shadow-[0_10px_24px_-14px_rgba(128,96,26,0.7)] md:text-xl"
+                >
                   {dish}
-                </li>
+                </motion.li>
               ))}
             </ul>
           </FadeUp>

@@ -98,7 +98,7 @@ export default function Signatures() {
           </div>
           <FadeUp delay={0.15}>
             <p className="max-w-sm text-base leading-relaxed text-ink/75 md:text-right md:text-lg">
-              Five signatures from our kitchen, North Indian to Continental. Add any of them to your enquiry.
+              Five dishes our guests come back for, from smoky North Indian to creamy Continental. Add any of them to your enquiry.
             </p>
           </FadeUp>
         </div>

@@ -223,7 +223,7 @@ export default function Enquire() {
         />
         <FadeUp delay={0.15}>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-paper/80 md:text-lg">
-            From intimate gatherings to grand feasts, Rajat Caterers brings 40 years of expertise to your table. Tell us about your event for bespoke NCR wedding catering or event solutions.
+            An intimate dinner for fifty or a wedding for two thousand. Tell us the date, the guests and the dishes you love, and we will come back with a menu and a plan.
           </p>
         </FadeUp>
 

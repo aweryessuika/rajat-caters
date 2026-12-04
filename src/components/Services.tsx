@@ -117,7 +117,7 @@ export default function Services() {
           <Cta href="#enquire" variant="outline-ink">
             Discuss your event
           </Cta>
-          <p className="text-sm text-ink/70">Customised menus as per your requirement.</p>
+          <p className="text-sm text-ink/70">Every menu is written for the event, never copied from the last one.</p>
         </FadeUp>
       </div>
     </section>

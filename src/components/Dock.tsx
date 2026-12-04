@@ -14,8 +14,16 @@ export default function Dock() {
   useMotionValueEvent(scrollY, "change", (y) => {
     // Visible after the hero, hidden again near the page bottom so it never covers "Back to top".
     const nearBottom = y + window.innerHeight > document.documentElement.scrollHeight - 220;
+    // On phones the buttons sit over the right edge of the content (the menu's + buttons live there),
+    // so they step aside while you scroll down to read and come back the moment you scroll up.
+    const phone = window.innerWidth < 768;
+    const delta = y - (scrollY.getPrevious() ?? y);
+    const readingDown = phone && delta > 0;
     const next = y > window.innerHeight * 3.1 && !nearBottom;
-    setShow((prev) => (prev === next ? prev : next));
+    setShow((prev) => {
+      const want = next && (phone ? (delta === 0 ? prev : !readingDown) : true);
+      return prev === want ? prev : want;
+    });
   });
 
   const base =

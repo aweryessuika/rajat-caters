@@ -42,7 +42,7 @@ export default function WeeklyMenu() {
         />
         <FadeUp delay={0.15}>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-paper/75 md:text-lg">
-            A sample weekly plan for offices, institutions and teams: breakfast, lunch and dinner, rotating through the week. Plans are customised to your requirement.
+            Breakfast, lunch and dinner for offices, institutions and teams, with a different menu every day so no one gets bored. Here is a sample week; yours is planned with you.
           </p>
         </FadeUp>
 

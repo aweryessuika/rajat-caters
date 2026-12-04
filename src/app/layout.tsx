@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Cinzel, Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import Background from "@/components/Background";
 import Nav from "@/components/Nav";
@@ -14,6 +14,14 @@ const fraunces = Fraunces({
   style: ["normal", "italic"],
   axes: ["SOFT", "WONK", "opsz"],
   variable: "--font-fraunces",
+  display: "swap",
+});
+
+// Cinzel is the lettering on the Rajat Caterers crest; used for the brand name itself.
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-cinzel",
   display: "swap",
 });
 
@@ -80,10 +88,10 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${cinzel.variable} ${manrope.variable}`}>
       <body>
         <noscript>
-          <style>{`[aria-hidden="true"] > span, [style*="opacity: 0"], [style*="opacity:0"], .scrub-word { opacity: 1 !important; transform: none !important; }`}</style>
+          <style>{`[aria-hidden="true"] > span, [style*="opacity: 0"], [style*="opacity:0"], .scrub-word { opacity: 1 !important; transform: none !important; filter: none !important; }`}</style>
         </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a

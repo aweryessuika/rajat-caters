@@ -14,6 +14,8 @@
   --color-veg: #2e7d32;
 
   --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  /* The lettering on the Rajat Caterers crest. */
+  --font-brand: var(--font-cinzel), "Cinzel", "Trajan Pro", Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
@@ -239,6 +241,25 @@ input[type="range"].guest-range:active::-webkit-slider-thumb {
   transform: scale(1.15);
 }
 
+/* Scroll-inked paragraph: --p runs 0 → 1 per word (set from one scroll measurement in ScrubText).
+   Words being written glint gold, then settle to the paragraph's own colour. */
+.scrub-word {
+  --p: 0;
+  display: inline-block;
+  opacity: calc(0.14 + 0.86 * var(--p));
+  filter: blur(calc((1 - var(--p)) * 5px));
+  transform: translate3d(0, calc((1 - var(--p)) * 0.2em), 0);
+  transition: color 520ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.scrub-word[data-state="live"] {
+  color: var(--color-gold-deep);
+}
+.scrub-word[data-state="done"] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
 /* If JavaScript is off, never leave revealed content hidden */
 .no-js-visible {
   opacity: 1;
@@ -249,6 +270,9 @@ input[type="range"].guest-range:active::-webkit-slider-thumb {
 @media (prefers-reduced-motion: reduce) {
   .scrub-word {
     opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    color: inherit !important;
   }
   .reveal-clip {
     clip-path: none !important;

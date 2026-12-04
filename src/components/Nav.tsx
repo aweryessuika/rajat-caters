@@ -101,7 +101,12 @@ export default function Nav() {
             className="flex items-center gap-3"
           >
             <Image src="/logo-badge.png" alt="" width={112} height={112} priority className="size-12 object-contain md:size-14" />
-            <span className={`hidden font-display text-[22px] font-medium tracking-wide sm:block ${dark ? "text-white" : "text-ink"}`}>
+            {/* Set in Cinzel, the crest's own lettering: full-height R and C over small capitals, like the logo. */}
+            <span
+              className={`whitespace-nowrap font-brand text-[17px] font-bold leading-none tracking-[0.03em] transition-colors duration-500 md:text-[21px] ${
+                dark ? "text-gold-soft" : "text-navy"
+              }`}
+            >
               Rajat Caterers
             </span>
           </a>
